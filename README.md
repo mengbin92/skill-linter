@@ -1,43 +1,78 @@
-# OpenClaw Skills
-
-A collection of useful skills for OpenClaw.
-
-## Skills
-
-### skill-linter
+# Skill Linter
 
 Analyze and validate SKILL.md files for best practices, common issues, and improvement suggestions.
 
-**Usage:**
-```bash
-/skill-linter /path/to/SKILL.md
-```
+## Features
 
-### duckduckgo-search
-
-Search the web and fetch URL content using DuckDuckGo (no API key required).
-
-**Prerequisites:**
-```bash
-pip3 install duckduckgo-search
-```
-
-**Usage:**
-```bash
-# Search
-python3 duckduckgo-search/scripts/ddg_search.py "your query" --max-results 10
-
-# Fetch URL
-python3 duckduckgo-search/scripts/ddg_fetch.py "https://example.com"
-```
+- Validates YAML frontmatter structure
+- Checks content quality and structure
+- Detects common issues and anti-patterns
+- Provides actionable improvement suggestions
+- Gives overall quality score (0-10)
 
 ## Installation
 
-Install via ClawHub:
-
 ```bash
 clawhub install skill-linter
-clawhub install duckduckgo-search
+```
+
+## Usage
+
+### In OpenClaw
+
+```
+/skill-linter /path/to/SKILL.md
+```
+
+### Command Line
+
+```bash
+python3 skill-linter/scripts/skill_linter.py /path/to/SKILL.md
+```
+
+## Checks Performed
+
+### Frontmatter
+- YAML syntax validation
+- Required fields (name, description)
+- Description quality
+- Optional fields (allowed-tools, model, context, agent)
+
+### Content
+- Clear purpose/title
+- Actionable steps
+- Output format definition
+- Examples provided
+- Appropriate length
+- Avoids vague terms
+
+## Output Example
+
+```
+============================================================
+# Skill Analysis Report
+============================================================
+
+## 文件: /path/to/SKILL.md
+
+## Frontmatter 分析
+...
+
+## 发现的问题
+
+### 🔴 严重问题 (必须修复)
+...
+
+### 🟡 警告 (建议修复)
+...
+
+### 🟢 建议 (可选)
+...
+
+## 总体评估
+
+**评分:** 9/10
+**结论:** ✅ 优秀 - 可以直接使用
 ```
 
 ## License
