@@ -13,7 +13,7 @@ Analyze and validate SKILL.md files for best practices, common issues, and impro
 ## Installation
 
 ```bash
-clawhub install skill-linter
+clawhub install skill-linter-checker
 ```
 
 ## Usage
@@ -21,13 +21,13 @@ clawhub install skill-linter
 ### In OpenClaw
 
 ```
-/skill-linter /path/to/SKILL.md
+/skill-linter-checker /path/to/SKILL.md
 ```
 
 ### Command Line
 
 ```bash
-python3 skill-linter/scripts/skill_linter.py /path/to/SKILL.md
+python3 skill-linter-checker/scripts/skill_linter.py /path/to/SKILL.md
 ```
 
 ## Checks Performed
